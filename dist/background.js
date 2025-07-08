@@ -1,0 +1,1 @@
+chrome.runtime.onInstalled.addListener(function(){console.log("AskSite extension installed")}),chrome.tabs.onUpdated.addListener(function(e,n,t){"complete"===n.status&&t.url&&console.log("Tab updated:",t.url)}),chrome.runtime.onMessage.addListener(function(e,n,t){if("checkApiKey"===e.action)return chrome.storage.sync.get(["apiKey"],function(e){t({hasApiKey:!!e.apiKey})}),!0});
